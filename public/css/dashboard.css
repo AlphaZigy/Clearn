@@ -1,0 +1,235 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    display: flex;
+    height: 100vh;
+}
+
+.sidebar {
+    width: 15%;
+    background-color: #333;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar ul li {
+    display: flex;
+    align-items: center;
+    padding: 10px;
+}
+
+.sidebar ul li i {
+    margin-right: 10px;
+}
+
+.sidebar ul li:hover {
+    background-color: #444;
+}
+
+.sidebar ul li.active {
+    background-color: #f8f7f7;
+}
+
+.sidebar .playlist {
+    margin-top: 20px;
+}
+
+.sidebar .playlist h3 {
+    padding: 10px;
+}
+
+.sidebar .playlist ul li {
+    display: flex;
+    justify-content: space-between;
+}
+
+.sidebar .playlist ul li span {
+    font-size: 12px;
+}
+
+.content {
+    width: 85%;
+    overflow-y: scroll;
+}
+
+.content .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #1504ff;
+    color: white;
+    font-family: Arial, sans-serif;
+    padding: 10px;
+}
+
+.content .topbar h1 {
+    font-size: 24px;
+}
+
+.content .topbar .welcome {
+    font-size: 18px;
+}
+
+.content .topbar .search {
+    display: flex;
+    align-items: center;
+}
+
+.content .topbar .search input {
+    width: 200px;
+    height: 30px;
+    border: none;
+    border-radius: 15px;
+    padding: 5px 10px;
+    outline: none;
+}
+
+.content .topbar .search button {
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 50%;
+    background-color: #ffffff;
+    color: white;
+    margin-left: 10px;
+    cursor: pointer;
+}
+
+.content .banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #eee;
+    padding: 20px;
+}
+
+.content .banner img {
+    width: 600px;
+    height: 200px;
+    object-fit: cover;
+}
+
+.content .banner .info {
+    width: 60%;
+}
+
+.content .banner .info h2 {
+    font-family: Arial, sans-serif;
+    font-size: 36px;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.content .banner .info p {
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.content .banner .info .buttons {
+    display: flex;
+    align-items: center;
+}
+
+.content .banner .info .buttons button {
+    width: 150px;
+    height: 40px;
+    border: none;
+    border-radius: 20px;
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    color: white;
+    cursor: pointer;
+}
+
+.content .banner .info .buttons button:first-child {
+    background-color: #333;
+    margin-right: 20px;
+}
+
+.content .banner .info .buttons button:last-child {
+    background-color: #555;
+}
+
+.content .tabs {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background-color: #e62626;
+    color: white;
+    font-family: Arial, sans-serif;
+    padding: 10px;
+}
+
+.content .tabs button {
+    width: 100px;
+    height: 40px;
+    border: none;
+    border-radius: 20px;
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    color: white;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+.content .tabs button:hover {
+    background-color: #f51c1c;
+}
+
+.content .tabs button.active {
+    background-color: #555;
+}
+
+.content .students {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-gap: 20px;
+    padding: 20px;
+}
+
+.content .students .student {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #7367f5;
+}
+
+.content .students .sstudent img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    position: relative;
+}
+
+.content .students .student img i {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 36px;
+    color: white;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.content .students .student img:hover i {
+    opacity: 1;
+}
+
+.content .students .student p {
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    color: #333;
+    margin-top: 10px;
+}
