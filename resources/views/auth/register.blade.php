@@ -21,6 +21,14 @@
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
         </div>
 
+         <div class="mt-4">
+            <x-input-label for="gender" :value="__('Gender')"/>
+            <select name="gender" id="gender" class="border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm w-full">
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+            </select>
+        </div>
+
         <!--Role-->
         <div class="mt-4">
             <x-input-label for="role" :value="__('Register As')"/>

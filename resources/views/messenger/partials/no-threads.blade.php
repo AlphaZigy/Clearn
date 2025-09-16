@@ -1,0 +1,1 @@
+<p class="mt-4">You do not have messages yet, click New Message button to start sending messages.</p>

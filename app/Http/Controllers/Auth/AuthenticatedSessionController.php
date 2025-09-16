@@ -32,12 +32,12 @@ class AuthenticatedSessionController extends Controller
 
         $user_reg_numbers = Goal::get()->pluck('user_reg_number');
 
-        // Check the user's role and redirect accordingly
+        /* Check the user's role and redirect accordingly */
             if ($request->user()->role == 'student') {
                 if ($user_reg_numbers->contains($request->user()->registration_number)) {
                     return redirect('/dashboard');
                 } else {
-                    return redirect('/goals');
+                    return redirect(route('srl.indroduction'));
                 }
             } elseif ($request->user()->role == 'lecturer') {
                 return redirect('/lecturerDashboard');
@@ -46,6 +46,7 @@ class AuthenticatedSessionController extends Controller
             }
     }
 
+    
     /**
      * Destroy an authenticated session.
      */

@@ -6,12 +6,18 @@
     "license": "MIT",
     "require": {
         "php": "^8.0.2",
+        "cmgmyr/messenger": "^2.30",
+        "consoletvs/charts": "^6.6",
         "doctrine/dbal": "^3.7",
         "guzzlehttp/guzzle": "^7.2",
+        "icehouse-ventures/laravel-chartjs": "^1.0",
         "laravel/framework": "^9.19",
         "laravel/sanctum": "^3.0",
         "laravel/tinker": "^2.7",
-        "php-ffmpeg/php-ffmpeg": "^1.2"
+        "livewire/livewire": "^2.12",
+        "php-ffmpeg/php-ffmpeg": "^1.2",
+        "spatie/laravel-html": "^3.5",
+        "twbs/bootstrap": "4.0.0"
     },
     "require-dev": {
         "fakerphp/faker": "^1.9.1",

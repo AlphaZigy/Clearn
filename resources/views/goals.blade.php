@@ -47,7 +47,7 @@
     <form method="POST" action="/submitGoals">
         @csrf
 
-    <div class='flex my-10'>
+    <div class='flex my-2'>
     <x-input-label for="current-level" :value="__('Current Proficiency Level')" />
     <select id="current-level" name="current-level" required style="margin-left:1em; border-radius: 4em">
       <option value="beginner">Beginner</option>
@@ -56,11 +56,11 @@
     </select>
     </div><br>
 
-    <div class="block my-10">
+    <div class="block my-4">
         <label for="objectives">Course Objectives:</label>
         <div class="flex">
             <input class="mb-2"  type="checkbox" id="data-types" name="objectives[]" value="data-types">
-            <label class="mx-2" for="data-types">Understanding Data Types</label>
+            <label class="mx-2" for="data-types">Understanding C Language</label>
         </div>
     
         <div class="flex">
@@ -71,6 +71,21 @@
         <div class="flex">
             <input class="mb-2" type="checkbox" id="file-handling" name="objectives[]" value="file-handling">
             <label class="mx-2" for="file-handling">Learning File Handling</label>
+        </div>
+
+        <div class="flex">
+            <input class="mb-2" type="checkbox" id="functions" name="objectives[]" value="functions">
+            <label class="mx-2" for="functions">Mastering C functions</label>
+        </div>
+
+        <div class="flex">
+            <input class="mb-2" type="checkbox" id="arrays_structures_strings" name="objectives[]" value="arrays_structures_strings">
+            <label class="mx-2" for="arrays_structures_strings">Mastering C Arrays, Structures and strings</label>
+        </div>
+
+        <div class="flex">
+            <input class="mb-2" type="checkbox" id="data_types" name="objectives[]" value="data_types">
+            <label class="mx-2" for="data_types">Learning C Data Types</label>
         </div>
     </div>
 

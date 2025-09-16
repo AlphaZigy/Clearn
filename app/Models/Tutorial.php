@@ -9,14 +9,8 @@ class Tutorial extends Model
 {
     use HasFactory;
 
-    protected $table = 'tutorials_definition';
-
-    protected $fillable = [
+     protected $fillable = [
         'tutorial_key', 
-        'tutorial_definition', 
-        'tutorial_description', 
-        'tutorial_time', 
-        'tutorial_document', 
-        'tutorial_video'
+        'lecturer_id',
     ];
 }

@@ -8,18 +8,24 @@
     background-color: white;
     ">
         <div class="flex justify-between h-16">
-            <div class="flex">
+            <div class="flex ">
                 <!-- Logo -->
-                <div class="shrink-0 flex items-center">
-                    <a href="{{ route('dashboard') }}" class="w-12 my-2">
-                        <img class="h-8" src="images/zou_logo.png" alt="logo">
+                <div class=" flex items-center">
+                    <a href="{{ route('dashboard') }}" class="">
+                        <img class="h-12" src="/images/zou_logo.png" alt="logo">
                     </a>
                 </div>
 
                 <!-- Navigation Links -->
-                <div class="hidden space-x-8 sm:-my-px sm:ml-10 sm:flex">
+                <div class="sm:flex">
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                        {{ __('Clearn') }}
+                         <h1 class="mx-4" style="
+                            font-family: Arial, sans-serif;
+                            font-size: 45px;
+                            font-weight:bold;
+                            color: rgb(3, 37, 254);
+                            text-shadow: 2px 1px 5px #111;
+                            ">Clearn</h1>
                     </x-nav-link>
                 </div>
             </div>
@@ -27,9 +33,9 @@
             <!-- Settings Dropdown -->
             <div class="hidden sm:flex sm:items-center sm:ml-6">
 
-                <div class="topnav flex float-right">
+                <form class="topnav flex float-right">
                     <input type="text" name="search_bar" size="16" placeholder="Search" class="border border-gray-500 my-3 rounded-full px-8 bg-gray-100 mr-4">
-                </div>
+                </form>
 
                 <x-dropdown align="right" width="48">
                     <x-slot name="trigger">
@@ -46,7 +52,7 @@
 
                     <x-slot name="content">
                         <x-dropdown-link :href="route('profile.edit')">
-                            {{ __('Profile') }}
+                            {{ __('Edit Profile') }}
                         </x-dropdown-link>
 
                         <!-- Authentication -->
@@ -99,22 +105,181 @@
         </div>
     </div>
 
-    <div class='flex fixed w-1/6 bg-blue-900 h-screen z-0 mt-16'>
-        <ul class='w-full pt-16'>
-            <li class='font-medium text-lg py-2 hover:bg-blue-800 w-full  px-8'><a href="{{ route('dashboard') }}"
-                                    class='text-gray-200'> Dashboard </a></li>
-            <li class='font-medium text-lg py-2 hover:bg-blue-800 w-full  px-8'><a href="{{ route('progress') }}"
-                                    class='text-gray-200'> My progress </a></li>
-            <li class='font-medium text-lg mt-8 py-2 hover:bg-blue-800 w-full  px-8'><a href="{{ route('tutorials') }}"
-                                    class='text-gray-200'> Tutorials </a></li>
-            <li class='font-medium text-lg py-2 hover:bg-blue-800 w-full  px-8'><a href="{{ route('projects') }}"
-                                    class='text-gray-200'> Projects </a></li>
-            <li class='font-medium text-lg py-2 hover:bg-blue-800 w-full  px-8'><a href="{{ route('assesments') }}"
-                                    class='text-gray-200'> Assesment </a></li>
-            <li class='font-medium text-lg mt-8 py-2 hover:bg-blue-800 w-full  px-8'><a href="{{ route('livesessions') }}"
-                                    class='text-gray-200'> Live sessions </a></li>
-        </ul>
-    </div>
-</nav>
+    {{-- side nav --}}
+        <nav class="main-menu fixed mt-16" style="height: 100%: position: fi">
+            <ul>
+                <li>
+                    <a href="{{ route('dashboard') }}" class='text-gray-200'>
+                        <i class="fa fa-home fa-2x"></i>
+                        <span class="nav-text">
+                            Dashboard
+                        </span>
+                    </a>
+
+                </li>
+                <li class="has-subnav">
+                    <a href="{{ route('progress') }}" class='text-gray-200'>
+                        <i class="fa fa-bars-progress fa-2x"></i>
+                        <span class="nav-text">
+                            My progress
+                        </span>
+                    </a>
+
+                </li>
+                <li class="has-subnav">
+                    <a href="{{route('messages')}}" class='text-gray-200'>
+                        <i class="fa fa-comments fa-2x"></i>
+                        <span class="nav-text">
+                            Messages
+                        </span>
+                    </a>
+
+                </li>
+                <li>
+                    <a href="{{ route('tutorials') }}" class='text-gray-200'>
+                        <i class="fa fa-university fa-2x"></i>
+                        <span class="nav-text">
+                            Tutorials
+                        </span>
+                    </a>
+                </li>
+                <li>
+                    <a href="{{ route('projects') }}">
+                        <i class="fa fa-cogs fa-2x"></i>
+                        <span class="nav-text">
+                           Projects
+                        </span>
+                    </a>
+                </li>
+               
+              
+                <li>
+                    <a href="{{route('messages')}}">
+                        <i class="fa fa-info fa-2x"></i>
+                        <span class="nav-text">
+                            Help
+                        </span>
+                    </a>
+                </li>
+            </ul>
+            </nav>
+
+             <style>
+        .fa-2x {
+        font-size: 2em;
+        }
+        .fa {
+        position: relative;
+        display: table-cell;
+        width: 60px;
+        height: 36px;
+        text-align: center;
+        vertical-align: middle;
+        font-size:20px;
+        }
+        .main-menu:hover,nav.main-menu.expanded {
+        width:250px;
+        overflow:visible;
+        }
+
+        .main-menu {
+        background:#4402b7;
+        border-right:1px solid #e5e5e5;
+        position:fixed;
+        top:0;
+        bottom:0;
+        height:100%;
+        left:0;
+        width:60px;
+        overflow:hidden;
+        -webkit-transition:width .05s linear;
+        transition:width .05s linear;
+        -webkit-transform:translateZ(0) scale(1,1);
+        z-index:1000;
+        }
+
+        .main-menu>ul {
+        margin:7px 0;
+        }
+
+        .main-menu li {
+        position:relative;
+        display:block;
+        width:250px;
+        }
+        .main-menu li>a {
+        position:relative;
+        display:table;
+        border-collapse:collapse;
+        border-spacing:0;
+        color:#ffffff;
+        font-family: arial;
+        font-size: 14px;
+        text-decoration:none;
+        -webkit-transform:translateZ(0) scale(1,1);
+        -webkit-transition:all .1s linear;
+        transition:all .1s linear;
+        }
+        .main-menu .nav-icon {
+        position:relative;
+        display:table-cell;
+        width:60px;
+        height:36px;
+        text-align:center;
+        vertical-align:middle;
+        font-size:18px;
+        }
+        .main-menu .nav-text {
+        position:relative;
+        display:table-cell;
+        vertical-align:middle;
+        width:190px;
+        font-family: 'Titillium Web', sans-serif;
+        }
+        .main-menu>ul.logout {
+        position:absolute;
+        left:0;
+        bottom:0;
+        }
+        .no-touch .scrollable.hover {
+        overflow-y:hidden;
+        }
+        .no-touch .scrollable.hover:hover {
+        overflow-y:auto;
+        overflow:visible;
+        }
+        a:hover,a:focus {
+        text-decoration:none;
+        }
+        nav {
+        -webkit-user-select:none;
+        -moz-user-select:none;
+        -ms-user-select:none;
+        -o-user-select:none;
+        user-select:none;
+        }
+        nav ul,nav li {
+        outline:0;
+        margin:0;
+        padding:0;
+        }
+        .main-menu li:hover>a,nav.main-menu li.active>a,.dropdown-menu>li>a:hover,.dropdown-menu>li>a:focus,.dropdown-menu>.active>a,.dropdown-menu>.active>a:hover,.dropdown-menu>.active>a:focus,.no-touch .dashboard-page nav.dashboard-menu ul li:hover a,.dashboard-page nav.dashboard-menu ul li.active a {
+        color:#fff;
+        background-color:#000000;
+        }
+        .area {
+        float: left;
+        background: #e2e2e2;
+        width: 100%;
+        height: 100%;
+        }
+        @font-face {
+        font-family: 'Titillium Web';
+        font-style: normal;
+        font-weight: 300;
+        src: local('Titillium WebLight'), local('TitilliumWeb-Light'), url(http://themes.googleusercontent.com/static/fonts/titilliumweb/v2/anMUvcNT0H1YN4FII8wpr24bNCNEoFTpS2BTjF6FB5E.woff) format('woff');
+        }
+    </style>
+        </nav>
 
 

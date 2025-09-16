@@ -3,14 +3,21 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Models\Goal;
+use App\Models\Login;
+use App\Models\TimeSpent;
+use App\Models\Submission;
+use Laravel\Sanctum\HasApiTokens;
+use Cmgmyr\Messenger\Traits\Messagable;
+use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
-use Illuminate\Notifications\Notifiable;
-use Laravel\Sanctum\HasApiTokens;
+
 
 class User extends Authenticatable
 {
-    use HasApiTokens, HasFactory, Notifiable;
+   
+    use HasApiTokens, HasFactory, Notifiable, Messagable;
 
     /**
      * The attributes that are mass assignable.
@@ -21,6 +28,7 @@ class User extends Authenticatable
         'registration_number',
         'role',
         'name',
+        'gender',
         'email',
         'password',
     ];
@@ -46,11 +54,24 @@ class User extends Authenticatable
 
     public function goals()
     {
-        return $this->belongsTo(User::class, 'user_reg_number', 'registration_number');
+        return $this->belongsTo(Goal::class, 'user_reg_number', 'registration_number');
     }
 
+    public function logins()
+    {
+        return $this->hasMany(Login::class);
+    }
 
-//     public function userTutorials(){
-//         return $this->hasMany(Tutorial::class, 'registration_number');
-//     }
+    public function timeSpentRecords()
+    {
+        return $this->hasMany(TimeSpent::class);
+    }
+
+    // app/Models/User.php
+
+    public function submissions()
+    {
+        return $this->hasMany(Submission::class, 'user_reg_number', 'registration_number');
+    }
+
 }

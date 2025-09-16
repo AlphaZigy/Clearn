@@ -10,15 +10,38 @@
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
-        <link rel="stylesheet" href="/css/allcss.css.css">
+        <link href="/css/fontsBuny.css" rel="stylesheet" />
+        <link rel="stylesheet" href="/css/allcss.css">
         <link rel="stylesheet" href="/css/dashboard.css">
+        <link rel="stylesheet" href="{{ asset('/bootstrap/css/bootstrap.min.css') }}">
+        <link rel="stylesheet" href="//netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Titillium+Web:300">
+        <link rel="stylesheet" href="/css/bootstrapcdn-font-awesome.css">
+        <link rel="stylesheet" href="/css/googleapis.css">
+        <link rel="stylesheet" href="/fontawesome-free-6.4.0-web/css/all.css">
+        <link rel="stylesheet" href="/fontawesome-free-6.4.0-web/css/fontawesome.css">
+        <link rel="stylesheet" href="/fontawesome-free-6.4.0-web/css/regular.css">
+        <link rel="stylesheet" href="/fontawesome-free-6.4.0-web/css/solid.css">
 
-        <!-- Scripts -->
+        <script src="/js/popper.min.js">
+        <script src="/js/fontawesome-659d1d47a4.js" crossorigin="anonymous"></script>
+        <script src="/js/jquery.min.js"></script>
+        <script src="/js/Chart1.js"></script>
+        <script src="{{ asset('/jquery/dist/jquery.min.js') }}"></script>
+
+        <script src="https://kit.fontawesome.com/659d1d47a4.js" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.4/dist/jquery.min.js"></script>
+        <script src="{{ asset('/jquery/dist/jquery.min.js') }}"></script>
+        <script src="/ckeditor/ckeditor.js"></script>
+        <script type="module" src="{{ mix('node_modules/chart.js/dist/Chart.js') }}"></script>
+
         @vite(['resources/css/app.css', 'resources/js/app.js'])
+         @livewireStyles
     </head>
+    
     <body class="font-sans antialiased">
-        <div class="min-h-screen bg-gray-100">
-            @include('layouts.lecturerNAv')
+        <div class="min-h-screen">
+            @include('layouts.lecturerNav')
 
             <!-- Page Heading -->
             @if (isset($header))
@@ -33,6 +56,8 @@
             <main>
                 {{ $slot }}
             </main>
+            <script src="{{ asset('/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
         </div>
+         @livewireScripts
     </body>
 </html>

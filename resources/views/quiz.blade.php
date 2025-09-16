@@ -1,70 +1,129 @@
 <x-app-layout><br><br>
-
+{{-- {{dd($quizEndTime)}} --}}
       <!-- Body -->
-  <form  method="POST" id="quizForm" action="Tutorial.php" class='w-5/6 float-right py-16 px-8'>
+      @php
+        $qtn_no = 1;
+        $ass_start = 0; 
+        $ass_range = 0;
+        $ass_title ='';
+        $ass_time = 10;
+        @endphp
 
-    <div class='flex pb-4'>
-      <p class="font-medium text-2xl text-gray-900"> {{'...'}} </p>
-      <input name="t_t" value="$ass_title" style="display: none">
-      <input class="font-medium text-2xl text-teal-900 pb-4" name="a_start" value="$ass_start" style="display: none">
-      <input class="font-medium text-2xl text-teal-900 pb-4" name="a_range" value="$ass_range" style="display: none">
-      <p class="float-right font-medium text-2xl text-red-700 ml-24" id="timeP"> ass_time*60  </p><span class="float-left font-medium text-2xl text-red-700 ml-24">ass_time  (Minutes)</span>
+    <div class="modal fade" id="timeUpModal" tabindex="-1" role="dialog" aria-labelledby="timeUpModalLabel">
+      <div class="modal-dialog" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h4 class="modal-title" id="timeUpModalLabel">Time's Up!</h4>
+          </div>
+          <div class="modal-body">
+            Your quiz time has expired. Please submit your answers.
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-primary" data-dismiss="modal">OK</button>
+          </div>
+        </div>
+      </div>
     </div>
-
-    <!-- Question card -->
-    <div class='container border border-gray-400 rounded-md mb-8'>
-      
+    
+{{-- {{dd($key)}} --}}
+  <form method="POST" action="{{ route('submit.quiz') }}"  class='float-right py-16 px-8' style="width: 98%">
+    @csrf
+    <div class='flex pb-4'>
+      <p class="font-medium text-2xl text-gray-900"> {{$key}} </p>
+      <input name="tutorial_key" value="{{$key}}" style="display: none">
+      <input class="font-medium text-2xl text-teal-900 pb-4" name="a_start" value="{{$ass_start}}" style="display: none">
+      <input class="font-medium text-2xl text-teal-900 pb-4" name="a_range" value="{{$ass_range}}" style="display: none">
+      <p class="float-right font-medium text-2xl text-red-700 ml-24" id="countdown"> </p><span class="float-left font-medium text-2xl text-red-700 ml-24">{{$ass_time}} (Minutes)</span>
+    </div>
+  
+    <div class='container border border-gray-400 rounded-md mb-8 w-full'>
       <div class='w-full'>
-        <!-- For each -->
+        @foreach ($questions as $question)
         <div class="bg-white rounded-lg shadow-md w-full flex-1 pt-4 pb-4">
           <div class='px-8'>
-            <p id='hll' class="font-medium text-lg text-gray-500"> Question qtn_no</p>
+            <p id='hll' class="font-medium text-lg text-gray-500">{{$qtn_no}}</p>
             <p class="font-semibold text-gray-700 pt-4 text-2xl">
-              qtn
+              {{$question->question_text}}
             </p>
           </div>
           <div class='Answers py-4'>
             <p class='bg-gray-200 px-8 py-4 font-semibold text-gray-500'>Choose the corect answer below:</p>
-            <!-- For -->
             <div>
-              <div class='px-8 py-4' name="qtn" type="submit" value="Submit answer">
+              <div class='px-8 py-4'>
                 <div>
-                  <span class="mr-2">A</span><input type='radio' class='' name='$answNum' value='A'> <label> qtn_a</label><br>
-                  <span class="mr-2">B</span><input type='radio' class='' name='$answNum' value='B'> <label> qtn_b </label><br>
-                  <span class="mr-2">C</span><input type='radio' class='' name='$answNum' value='C'> <label> $qtn_c </label><br>
-                  <span class="mr-2">D</span><input type='radio' class='' name='$answNum' value='D'> <label> $qtn_d </label><br>
+                  <span class="mr-2">A</span><input type='checkbox' class='' value='{{$question->first_answer}}' name='{{$question->id}}'> <label>{{$question->first_answer}}</label><br>
+                  <span class="mr-2">B</span><input type='checkbox' class='' value='{{$question->second_answer}}' name='{{$question->id}}'> <label>{{$question->second_answer}}</label><br>
+                  <span class="mr-2">C</span><input type='checkbox' class='' value='{{$question->third_answer}}' name='{{$question->id}}'> <label>{{$question->third_answer}}</label><br>
+                  <span class="mr-2">D</span><input type='checkbox' class='' value='{{$question->fourth_answer}}' name='{{$question->id}}'> <label>{{$question->fourth_answer}}</label><br>
                 </div>
               </div>
-              <p class='bg-gray-20 font-semibold text-gray-500' style="margin-top: -100px; float: right; margin-right: 50px; color:green; font-weight:700" id='$answNum'></p>
-              <p class='bg-gray-20 font-semibold text-gray-500 text-center' style="margin-top: -100px; float: right; margin-right: 50px; color:red; font-weight:700" id='$answNum></p>
-              <hr>
             </div>
           </div> 
         </div>
+        @php
+        $qtn_no++
+        @endphp
+        @endforeach
       </div>
     </div>
 
     <div class='relative w-full pb-4 h-10'>
       <div>
-      </div>
-      <input class='absolute inset-y-0 right-0 px-12 py-2 bg-blue-600 rounded-full text-gray-300 text-lg mr-8' id="markbtn" name="mark" type="button" onclick="markFunction()" value="Submit answer">
-      <input class='absolute  inset-y-0 right-0 px-12 py-2 bg-blue-600 rounded-full text-gray-300 text-lg mr-8' id="retrybtn" type="button" style="display:none;" onclick="retryFunction()" value="Retry">
-      <input class='absolute inset-y-0 right-0 px-12 py-2 bg-blue-600 rounded-full text-gray-300 text-lg mr-8'name="nextTutorial" id="nextTutorial" type="submit" style="display:none;" onclick="" value="Next Tutorial">
-      
-      
-      
-      <input class="font-medium text-2xl text-teal-900 pb-4" name="t_t" value="$tutorial_def" style="display: none">
-       <input class="font-medium text-2xl text-teal-900 pb-4" name="t_key" value="$ass_keyNex" style="display: none">
-       <input class="font-medium text-2xl text-teal-900 pb-4" name="t_des" value="$tutorial_des" style="display: none">
-       <input class="font-medium text-2xl text-teal-900 pb-4" name="t_doc" value="$tutorial_doc" style="display: none">
-       <input class="font-medium text-2xl text-teal-900 pb-4" name="t_video" value="$tutorial_video" style="display: none">
+        </div>
+          <input class='absolute inset-y-0 right-0 px-12 py-2 bg-blue-600 rounded-full text-gray-300 text-lg mr-8' id="markbtn" type="submit" value="Submit Answers">
+        </div>
+      <div class='relative px-8 py-4 font-semibold'> 
     </div>
-    <div class='relative px-8 py-4 font-semibold'> 
-      
-      <p id ="congrats" class='text-2xl font-medium' style="text-align: center;"></p>
-      <p id = "markp" class='text-2xl font-medium' style="text-align: center;"></p>
-      <p id="tryagain" class='text-2xl font-medium' style="text-align: center;"></p>
-      </div>
   </form>
 
+  <script>
+        // Set the quiz end time (passed from the controller)
+        var quizEndTime = new Date("{{ $quizEndTime->toIso8601String() }}");
+
+        function updateCountdown() {
+            var now = new Date().getTime();
+            var timeLeft = quizEndTime - now;
+
+            var minutes = Math.floor(timeLeft / (1000 * 60));
+            var seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+
+            document.getElementById("countdown").textContent =
+                minutes + "m " + seconds + "s";
+
+            if (timeLeft < 0) {
+                $('#timeUpModal').modal('show');
+            }
+        }
+
+        // Update countdown every second
+        setInterval(updateCountdown, 1000);
+    </script>
+
+    <script>
+      function submitAllAnswers() {
+        // Collect the answers from the form
+        var answers = {};
+        $('input[type="checkbox"]:checked').each(function() {
+          answers[$(this).attr('name')] = $(this).val();
+        });
+
+        // Send the answers to the server to be graded
+        $.ajax({
+          type: 'POST',
+          url: '{{ route('submit.quiz') }}',
+          data: answers,
+          headers: {
+            "X-CSRF-TOKEN": $('input[name="_token"]').val()
+          },
+          success: function(data) {
+            // Handle the graded answers here
+            console.log(data);
+          },
+          error: function(xhr, status, error) {
+            // Handle any errors here
+            console.log(xhr.responseText);
+          }
+        });
+      }
+    </script>
 </x-app-layout>

@@ -1,66 +1,242 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+<div align="center">
+  <img src="public/images/clearn.png" width="400" alt="Clearn Logo">
+</div>
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+# 🎓 Clearn - Advanced Learning Management System
 
-## About Laravel
+<div align="center">
+  <img src="https://img.shields.io/badge/Laravel-9.x-FF2D20?style=for-the-badge&logo=laravel&logoColor=white" alt="Laravel">
+  <img src="https://img.shields.io/badge/PHP-8.0+-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP">
+  <img src="https://img.shields.io/badge/TailwindCSS-3.x-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="TailwindCSS">
+  <img src="https://img.shields.io/badge/Livewire-2.x-FB70A9?style=for-the-badge&logo=livewire&logoColor=white" alt="Livewire">
+  <img src="https://img.shields.io/badge/Bootstrap-4.x-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white" alt="Bootstrap">
+</div>
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+<div align="center">
+  <h3>🚀 A comprehensive, modern Learning Management System built with Laravel</h3>
+  <p>Empowering educators and learners with advanced self-regulated learning tools, interactive assessments, and comprehensive progress tracking.</p>
+</div>
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## ✨ Features
 
-## Learning Laravel
+### 🎯 **Core Learning Features**
+- **📚 Tutorial Management** - Interactive video tutorials with progress tracking
+- **📝 Assessment System** - Comprehensive quiz and assessment tools
+- **🎯 Goal Setting** - Self-regulated learning (SRL) goal management
+- **📊 Progress Tracking** - Detailed analytics and learning progress visualization
+- **🎥 Video Learning** - Integrated video player with progress saving
+- **📋 Project Submissions** - Code submission and evaluation system
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### 👨‍🏫 **Educator Tools**
+- **📈 Analytics Dashboard** - Comprehensive student performance analytics
+- **👥 Student Management** - Individual student progress monitoring
+- **📤 Content Upload** - Easy tutorial and resource management
+- **💬 Messaging System** - Built-in communication tools
+- **🏆 Assessment Creation** - Dynamic quiz and assessment builder
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+### 🔐 **Advanced Features**
+- **🔒 Role-Based Access Control** - Student and lecturer permissions
+- **📱 Responsive Design** - Mobile-friendly interface
+- **⚡ Real-time Updates** - Livewire-powered dynamic components
+- **📊 Interactive Charts** - Data visualization with Chart.js
+- **🎨 Modern UI** - TailwindCSS and Bootstrap integration
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-## Laravel Sponsors
+## 🛠️ Technology Stack
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+| Category | Technologies |
+|----------|-------------|
+| **Backend** | PHP 8.0+, Laravel 9.x |
+| **Frontend** | TailwindCSS, Bootstrap 4, Alpine.js |
+| **Interactive** | Livewire 2.x, Chart.js |
+| **Database** | MySQL/PostgreSQL (Laravel compatible) |
+| **File Processing** | PHP-FFmpeg for video processing |
+| **Development** | Vite, Sass, PostCSS |
 
-### Premium Partners
+---
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
+## 📦 Installation
 
-## Contributing
+### Prerequisites
+- PHP 8.0 or higher
+- Composer
+- Node.js & NPM
+- MySQL/PostgreSQL database
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### Quick Setup
 
-## Code of Conduct
+```bash
+# Clone the repository
+git clone https://github.com/AlphaZigy/Clearn.git
+cd Clearn
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+# Install PHP dependencies
+composer install
 
-## Security Vulnerabilities
+# Install Node.js dependencies
+npm install
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+# Copy environment file
+cp .env.example .env
 
-## License
+# Generate application key
+php artisan key:generate
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+# Configure your database in .env file
+# Then run migrations
+php artisan migrate
+
+# Seed the database (optional)
+php artisan db:seed
+
+# Build assets
+npm run build
+
+# Start the development server
+php artisan serve
+```
+
+---
+
+## 🎯 Usage
+
+### For Students
+1. **📝 Register/Login** - Create your student account
+2. **🎯 Set Goals** - Define your learning objectives through SRL introduction
+3. **📚 Access Tutorials** - Browse and watch interactive video content
+4. **📊 Track Progress** - Monitor your learning journey
+5. **📝 Take Assessments** - Complete quizzes and submit projects
+6. **💬 Communicate** - Message instructors and peers
+
+### For Educators
+1. **📊 Dashboard Access** - Monitor student performance
+2. **📤 Upload Content** - Add tutorials, notes, and resources
+3. **📝 Create Assessments** - Build quizzes and assignments
+4. **👥 Manage Students** - Track individual progress
+5. **📈 Analytics** - View detailed learning analytics
+
+---
+
+## 📁 Project Structure
+
+```
+app/
+├── Charts/              # Chart configurations
+├── Http/
+│   ├── Controllers/     # Application controllers
+│   ├── Livewire/       # Livewire components
+│   └── Middleware/     # Custom middleware
+├── Models/             # Eloquent models
+└── Policies/           # Authorization policies
+
+resources/
+├── views/              # Blade templates
+├── css/                # Stylesheets
+└── js/                 # JavaScript files
+
+database/
+├── migrations/         # Database migrations
+└── seeders/           # Database seeders
+
+public/
+├── uploads/           # User uploaded files
+├── Videos/            # Video content
+└── css/js/           # Compiled assets
+```
+
+---
+
+## 🔧 Configuration
+
+### Environment Variables
+Key configuration options in your `.env` file:
+
+```env
+# Application
+APP_NAME="Clearn"
+APP_ENV=production
+APP_DEBUG=false
+
+# Database
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=clearn
+DB_USERNAME=your_username
+DB_PASSWORD=your_password
+
+# File Upload Limits
+UPLOAD_MAX_FILESIZE=100M
+POST_MAX_SIZE=100M
+```
+
+---
+
+## 🤝 Contributing
+
+We welcome contributions! Please follow these steps:
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+### Development Guidelines
+- Follow PSR-12 coding standards
+- Write tests for new features
+- Update documentation as needed
+- Use meaningful commit messages
+
+---
+
+## 📋 Requirements
+
+- **PHP**: 8.0+
+- **Laravel**: 9.x
+- **Node.js**: 16.x+
+- **Database**: MySQL 5.7+ or PostgreSQL 9.6+
+- **Memory**: 512MB minimum
+- **Storage**: 1GB+ for media files
+
+---
+
+## 📄 License
+
+This project is open-sourced software licensed under the [Apache License 2.0](LICENSE).
+
+---
+
+## 🐛 Bug Reports & Feature Requests
+
+Found a bug or have a feature request? Please create an issue on our [GitHub Issues](https://github.com/AlphaZigy/Clearn/issues) page.
+
+---
+
+### 📱 Contact Details
+
+- **📧 Email**: info@dubzig.co.zw
+- **🌐 Website**: www.dubzig.co.zw
+- **🐙 GitHub**: [@AlphaZigy](https://github.com/AlphaZigy)
+- **📱 Phone/WhatsApp**: +263 78 544 7337
+
+---
+
+<div align="center">
+  <h3>💖 Support the Project</h3>
+  <p>If you find this project helpful, consider supporting its development!</p>
+  
+  <a href="https://dubzig.co.zw/buymeacoffee/" target="_blank">
+    <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" width="200">
+  </a>
+</div>
+
+---
+
+<div align="center">
+  <p>Built with ❤️ by <a href="https://github.com/AlphaZigy">AlphaZigy</a></p>
+  <p>© 2025 Dubzig. All rights reserved.</p>
+</div>

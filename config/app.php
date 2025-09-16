@@ -181,6 +181,7 @@ return [
         Illuminate\Translation\TranslationServiceProvider::class,
         Illuminate\Validation\ValidationServiceProvider::class,
         Illuminate\View\ViewServiceProvider::class,
+        Spatie\Html\HtmlServiceProvider::class,
 
         /*
          * Package Service Providers...
@@ -194,6 +195,9 @@ return [
         // App\Providers\BroadcastServiceProvider::class,
         App\Providers\EventServiceProvider::class,
         App\Providers\RouteServiceProvider::class,
+
+        // Other providers
+        ConsoleTVs\Charts\ChartsServiceProvider::class,
 
     ],
 
@@ -210,6 +214,11 @@ return [
 
     'aliases' => Facade::defaultAliases()->merge([
         // 'ExampleClass' => App\Example\ExampleClass::class,
+
+        // Other aliases
+    'Form' => Spatie\Html\FormFacade::class,
+    'Html' => Spatie\Html\HtmlFacade::class,
+
     ])->toArray(),
 
 ];

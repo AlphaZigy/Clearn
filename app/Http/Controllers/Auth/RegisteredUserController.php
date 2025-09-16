@@ -43,6 +43,7 @@ class RegisteredUserController extends Controller
 
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
+            'gender' => 'required',
             'role' => 'required',
             'email' => ['required', 'string', 'email', 'max:255', 'unique:'.User::class],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
@@ -52,6 +53,7 @@ class RegisteredUserController extends Controller
         $user = User::create([
             'registration_number' => generate_reg_number(),
             'name' => $request->name,
+            'gender' => $request->gender,
             'role' => $request->role,
             'email' => $request->email,
             'password' => Hash::make($request->password),
@@ -71,11 +73,11 @@ class RegisteredUserController extends Controller
             if ($user_reg_numbers->contains($user->registration_number)) {
                 return redirect('/dashboard');
             } else {
-                return redirect('/goals');
+                return redirect(route('srl.indroduction'));
             }
 
         } elseif ($user->role == 'lecturer') {
-            return redirect('/lecturerDashboard');
+            return redirect('lecturerDashboard');
         } else {
             return redirect('/welocome');
         }
